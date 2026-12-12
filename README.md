@@ -1,80 +1,107 @@
-# ⏳ Chronos.ai — Educador Financeiro com React & IA Generativa
+# Chronos.ai
 
-<p align="center">
-  <img src="src/assets/images/piggy-bank.png" alt="Chronos.ai Piggy Bank" width="120" />
-</p>
+Educador financeiro experimental com formulário em etapas, diagnósticos com IA e histórico de simulações no navegador.
 
-<p align="center">
-  O <strong>Chronos.ai</strong> é uma aplicação web interativa de planejamento financeiro pessoal que utiliza inteligência artificial para gerar diagnósticos financeiros personalizados, ideias de renda extra e planos de ação práticos diretamente no navegador.
-</p>
+**Estado:** projeto de estudo publicado; dados persistidos localmente, sem backend próprio descrito nesta base.
+
+[**Demonstração**](https://chronosai-one.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+
+![Símbolo do Chronos.ai](src/assets/images/piggy-bank.png)
+
+## O projeto
+
+A aplicação parte de um formulário sobre renda, gastos e metas para explorar a integração de interfaces React com respostas de IA. O objetivo de estudo é organizar entradas, estados assíncronos e resultados estruturados em uma experiência contínua.
+
+O nome do repositório foi preservado. Esta base é de educação financeira; não é o organizador de produtividade descrito em versões anteriores de apresentações externas.
 
 ## Demonstração
 
-[Acessar o Chronos.ai na Vercel](https://chronosai-one.vercel.app/)
+Abra o [site publicado](https://chronosai-one.vercel.app/), percorra o formulário com valores fictícios e explore o resultado, o chat e o histórico. A geração depende da configuração e disponibilidade do provedor de IA.
 
----
+Use dados fictícios durante a avaliação. Conteúdo gerado por IA pode conter erros e não deve ser apresentado como orientação financeira profissional.
 
-## 🚀 Sobre o Projeto
+## Funcionalidades
 
-O objetivo principal do **Chronos.ai** é capacitar o usuário a entender melhor sua saúde financeira. A partir do preenchimento de um formulário interativo *multi-step* (com informações de renda, gastos fixos/variáveis e metas), o sistema processa as informações localmente e integra com a **API do Google Gemini** para fornecer análises em tempo real.
+- Formulário em etapas para registrar o cenário financeiro.
+- Solicitação de diagnóstico e plano de ação ao Google Gemini.
+- Histórico de simulações salvo no `localStorage`, com reabertura e exclusão.
+- Chat contextual a partir do diagnóstico.
+- Temas claro e escuro e estados de carregamento e erro.
 
-### 💼 Destaques Técnicos da Arquitetura
+## Tecnologias e decisões
 
-- **Zero Backend:** Todo o gerenciamento de estado e persistência é feito no *client-side* utilizando `localStorage`.
-- **Performance & DX:** Construído com **Vite**, **TypeScript** e **Tailwind CSS v4** para estilização utilitária e suporte nativo a temas (Light/Dark).
-- **Consumo de IA:** Prompt engineering estruturado retornando dados estritamente em **JSON** para consumo dinâmico na interface.
+| Camada | Tecnologia | Uso |
+| --- | --- | --- |
+| Interface | React 19 e TypeScript | Componentes, estado e contratos da interface. |
+| Navegação | React Router | Telas de formulário, resultado e histórico. |
+| Estilos | Tailwind CSS, Inter e Lucide | Tema e componentes visuais. |
+| IA | Google Gemini | Respostas estruturadas para o diagnóstico e o chat. |
+| Persistência | LocalStorage | Histórico local, sem sincronização entre dispositivos. |
+| Build | Vite | Desenvolvimento e saída estática publicada na Vercel. |
 
----
+### Arquitetura
 
-## 🧠 O Que Eu Aprendi
+A interface coleta dados, solicita uma análise ao provedor e apresenta os resultados. O histórico permanece no navegador. A documentação anterior descreve uma base sem backend; mover a integração de IA para o servidor é uma prioridade antes de uso com credenciais e dados reais.
 
-Durante o desenvolvimento do Chronos.ai, aprofundei meus conhecimentos em diversas frentes do ecossistema React e desenvolvimento Web moderno:
+O código TypeScript não garante que uma resposta externa contenha JSON válido ou informações corretas. Tratamento de falhas e validação da resposta são aspectos distintos.
 
-- **Desenvolvimento de Formulários Complexos (*Multi-Step*):** Criação de fluxos de formulários guiados mantendo o estado entre etapas e aplicando máscaras financeiras dinâmicas.
-- **Integração com LLMs (IA Generativa):** Construção de prompts avançados e estruturação de respostas em JSON para consumir o modelo `gemini-2.5-flash` via API HTTP.
-- **Controle de Efeitos no React:** Prevenção de chamadas duplicadas à API externa usando `useRef` e tratamento avançado de estados de *loading* (skeletons) e *error handling*.
-- **Persistência de Dados e Roteamento:** Armazenamento resiliente no `localStorage` com controle de IDs únicos (`crypto.randomUUID()`) e roteamento dinâmico com **React Router**.
-- **Design System com CSS Variables & Tailwind v4:** Implementação do sistema de alternância de temas (Claro/Escuro) integrado às preferências do sistema operacional.
+## Executar localmente
 
----
+Utilize Node.js compatível com Vite 8 (22.12+ recomendado) e npm.
 
-## 🧩 Solução dos Desafios
+```bash
+git clone https://github.com/CauaRodolpho/Chronos.ia.git
+cd Chronos.ia
+npm install
+npm run dev
+```
 
-Além da estrutura base desenvolvida durante o curso, implementei as seguintes funcionalidades para enriquecer o Chronos.ai:
+Abra o endereço informado pelo Vite, normalmente [localhost:5173](http://localhost:5173).
 
-### 📜 Desafio 1 — Página de Histórico de Simulações
+### Configuração da IA
 
-* **Implementação:** Criei a rota `/historico` permitindo visualizar todas as análises salvas previamente no `localStorage`.
-- **Funcionalidades:** Lista com resumo de datas, metas e valores, além de permitir reabrir diagnósticos anteriores ou excluir registros individualmente do armazenamento local.
+Não foi localizado um `.env.example` na raiz consultada. Os scripts do projeto iniciam a interface, mas não garantem uma chamada de IA funcional sem a configuração do provedor. Não invente uma variável para contornar isso: confira o ponto de integração antes de configurar o ambiente.
 
-### 💬 Desafio 2 — Conversando com o Educador Financeiro (Chat com IA)
+Não coloque chaves privadas em código versionado ou em variáveis públicas do frontend. Um backend/proxy é necessário para manter uma credencial privada fora do navegador.
 
-* **Implementação:** Adicionei uma interface de bate-papo interativa na tela de resultados da simulação.
-- **Funcionalidades:** O assistente retém o contexto financeiro gerado no diagnóstico inicial, permitindo ao usuário tirar dúvidas em tempo real (ex: *"Como posso cortar gastos fixos no meu cenário?"* ou *"Qual a melhor estratégia para criar minha reserva de emergência?"*).
+| Comando | Finalidade |
+| --- | --- |
+| `npm run dev` | Desenvolvimento com Vite. |
+| `npm run build` | Verificação TypeScript e build. |
+| `npm run lint` | Análise estática. |
+| `npm run preview` | Preview da saída de produção. |
 
----
+## Organização do código
 
-## 🛠️ Tech Stack
+`src/` reúne a aplicação React e seus assets. Os comandos e dependências estão em `package.json`. A referência visual utilizada neste README está em `src/assets/images/piggy-bank.png`.
 
-- **Core:** React 19, TypeScript, Vite
-- **Estilização:** Tailwind CSS v4, Lucide React (Ícones), Fontsource Inter
-- **Roteamento:** React Router DOM v7
-- **Inteligência Artificial:** Google Gemini API (`gemini-2.5-flash`)
-- **UI Feedback:** React Loading Skeleton
-- **Deploy:** Vercel
+## Validação e limites
 
----
+Os scripts foram conferidos no manifest; não foi executada uma nova rodada de testes do aplicativo nesta revisão documental. Não há script de testes automatizados na raiz consultada.
 
-## 👩‍🏫 Agradecimento Especial & Créditos
+- O histórico depende do armazenamento do navegador e pode ser perdido.
+- Não existe sincronização de histórico entre dispositivos.
+- Respostas dependem da disponibilidade e configuração do provedor.
+- Uso com dados reais exige revisão da transmissão de informações e proteção de credenciais.
+- A demonstração não equivale a aconselhamento financeiro ou produto auditado.
 
-Um agradecimento especial à professora **[Michele Queiroz Ambrosio](https://www.linkedin.com/in/michelequeirozambrosio/)**, cuja didática, estruturação de conteúdo e condução nos desafios foram fundamentais para a construção do **Chronos.ai**. Sua orientação me ajudou a elevar a qualidade do código e a entender a aplicação prática de IA no desenvolvimento web moderno.
+## Minha contribuição e aprendizados
 
----
+O projeto deriva de uma base de curso. O histórico do repositório descreve como extensões a página de histórico e o chat contextual, com prática de formulários em etapas, persistência local e tratamento de estados assíncronos.
 
-## 📦 Como Rodar o Projeto
+Crédito à professora [Michele Queiroz Ambrosio](https://www.linkedin.com/in/michelequeirozambrosio/) pela base didática e condução dos desafios. Essa referência foi preservada na padronização.
 
-1. **Clone o repositório:**
+## Próximos passos
 
-   ```bash
-   git clone [https://github.com/seu-usuario/seu-repositorio.git](https://github.com/seu-usuario/seu-repositorio.git)
-   cd chronosai
+- [ ] Documentar a configuração reproduzível da integração com IA.
+- [ ] Intermediar credenciais privadas em um serviço de backend.
+- [ ] Adicionar testes para formulário, histórico e respostas inválidas.
+- [ ] Revisar tratamento de dados e limites da demonstração.
+
+## Autor e uso
+
+**Cauã Rodolpho** · Desenvolvedor Front-End
+
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [E-mail](mailto:cauarodolpho@gmail.com)
+
+Consulte os arquivos de licença e os créditos deste repositório antes de reutilizar código, imagens ou dados. A publicação de uma demonstração não concede direitos sobre materiais de terceiros.
