@@ -6,7 +6,7 @@ Educador financeiro experimental com formulário em etapas, diagnósticos com IA
 
 [**Demonstração**](https://chronosai-one.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
-![Símbolo do Chronos.ai](src/assets/images/piggy-bank.png)
+![Interface do Chronos.ai com formulário de planejamento financeiro](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/chronos.webp)
 
 ## O projeto
 
