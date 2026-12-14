@@ -4,7 +4,7 @@ Educador financeiro experimental com formulário em etapas, diagnósticos com IA
 
 **Estado:** projeto de estudo publicado; dados persistidos localmente, sem backend próprio descrito nesta base.
 
-[**Demonstração**](https://chronosai-one.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+[**Aplicação na Vercel**](https://chronosai-one.vercel.app/) · [Roadmap](ROADMAP.md) · [Padrão do README](docs/README_GUIDE.md) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
 ![Interface do Chronos.ai com formulário de planejamento financeiro](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/chronos.webp)
 
@@ -30,14 +30,14 @@ Use dados fictícios durante a avaliação. Conteúdo gerado por IA pode conter 
 
 ## Tecnologias e decisões
 
-| Camada | Tecnologia | Uso |
-| --- | --- | --- |
-| Interface | React 19 e TypeScript | Componentes, estado e contratos da interface. |
-| Navegação | React Router | Telas de formulário, resultado e histórico. |
-| Estilos | Tailwind CSS, Inter e Lucide | Tema e componentes visuais. |
-| IA | Google Gemini | Respostas estruturadas para o diagnóstico e o chat. |
-| Persistência | LocalStorage | Histórico local, sem sincronização entre dispositivos. |
-| Build | Vite | Desenvolvimento e saída estática publicada na Vercel. |
+| Camada       | Tecnologia                   | Uso                                                    |
+| ------------ | ---------------------------- | ------------------------------------------------------ |
+| Interface    | React 19 e TypeScript        | Componentes, estado e contratos da interface.          |
+| Navegação    | React Router                 | Telas de formulário, resultado e histórico.            |
+| Estilos      | Tailwind CSS, Inter e Lucide | Tema e componentes visuais.                            |
+| IA           | Google Gemini                | Respostas estruturadas para o diagnóstico e o chat.    |
+| Persistência | LocalStorage                 | Histórico local, sem sincronização entre dispositivos. |
+| Build        | Vite                         | Desenvolvimento e saída estática publicada na Vercel.  |
 
 ### Arquitetura
 
@@ -64,18 +64,20 @@ Não foi localizado um `.env.example` na raiz consultada. Os scripts do projeto 
 
 Não coloque chaves privadas em código versionado ou em variáveis públicas do frontend. Um backend/proxy é necessário para manter uma credencial privada fora do navegador.
 
-| Comando | Finalidade |
-| --- | --- |
-| `npm run dev` | Desenvolvimento com Vite. |
-| `npm run build` | Verificação TypeScript e build. |
-| `npm run lint` | Análise estática. |
-| `npm run preview` | Preview da saída de produção. |
+| Comando           | Finalidade                      |
+| ----------------- | ------------------------------- |
+| `npm run dev`     | Desenvolvimento com Vite.       |
+| `npm run build`   | Verificação TypeScript e build. |
+| `npm run lint`    | Análise estática.               |
+| `npm run preview` | Preview da saída de produção.   |
 
 ## Organização do código
 
-`src/` reúne a aplicação React e seus assets. Os comandos e dependências estão em `package.json`. A referência visual utilizada neste README está em `src/assets/images/piggy-bank.png`.
+`src/` reúne a aplicação React e seus assets. Os comandos e dependências estão em `package.json`. A capa deste README mostra a interface publicada, hospedada junto aos assets do portfólio.
 
 ## Validação e limites
+
+**Problema conhecido:** o card “Economia mensal necessária” usa a sobra de renda menos despesas/dívidas. Meta de R$ 120 em 12 meses exige R$ 10/mês; o exemplo com sobra de R$ 30 mostra R$ 30 nesse card. A correção C01 ainda está pendente.
 
 Os scripts foram conferidos no manifest; não foi executada uma nova rodada de testes do aplicativo nesta revisão documental. Não há script de testes automatizados na raiz consultada.
 
@@ -85,6 +87,10 @@ Os scripts foram conferidos no manifest; não foi executada uma nova rodada de t
 - Uso com dados reais exige revisão da transmissão de informações e proteção de credenciais.
 - A demonstração não equivale a aconselhamento financeiro ou produto auditado.
 
+## Revisão e evolução
+
+A revisão exploratória de 14/12/2026 verificou somente os fluxos descritos no [relatório](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md). O plano está em [ROADMAP.md](ROADMAP.md). Esta atualização documental não corrige as funcionalidades nem repete uma homologação completa. Mobile físico e integrações reais exigem evidência específica.
+
 ## Minha contribuição e aprendizados
 
 O projeto deriva de uma base de curso. O histórico do repositório descreve como extensões a página de histórico e o chat contextual, com prática de formulários em etapas, persistência local e tratamento de estados assíncronos.
@@ -93,10 +99,9 @@ Crédito à professora [Michele Queiroz Ambrosio](https://www.linkedin.com/in/mi
 
 ## Próximos passos
 
-- [ ] Documentar a configuração reproduzível da integração com IA.
-- [ ] Intermediar credenciais privadas em um serviço de backend.
-- [ ] Adicionar testes para formulário, histórico e respostas inválidas.
-- [ ] Revisar tratamento de dados e limites da demonstração.
+Primeiro corrigir os números; depois tornar a análise por IA previsível e documentar a integração.
+
+A implementação está organizada em [ROADMAP.md](ROADMAP.md), com prioridades, dependências e critérios de aceite. Os itens permanecem pendentes até implementação e validação.
 
 ## Autor e uso
 
