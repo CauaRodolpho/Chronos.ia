@@ -4,7 +4,7 @@ Educador financeiro experimental com formulário em etapas, diagnósticos com IA
 
 **Estado:** projeto de estudo publicado; dados persistidos localmente, sem backend próprio descrito nesta base.
 
-[**Aplicação na Vercel**](https://chronosai-one.vercel.app/) · [Roadmap](ROADMAP.md) · [Padrão do README](docs/README_GUIDE.md) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
+[**Aplicação na Vercel**](https://chronosai-one.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
 ![Interface do Chronos.ai com formulário de planejamento financeiro](https://raw.githubusercontent.com/CauaRodolpho/Portifolio-Caua-Rodolpho/main/public/projects/chronos.webp)
 
@@ -87,10 +87,6 @@ Os scripts foram conferidos no manifest; não foi executada uma nova rodada de t
 - Uso com dados reais exige revisão da transmissão de informações e proteção de credenciais.
 - A demonstração não equivale a aconselhamento financeiro ou produto auditado.
 
-## Revisão e evolução
-
-A revisão exploratória de 14/12/2026 verificou somente os fluxos descritos no [relatório](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md). O plano está em [ROADMAP.md](ROADMAP.md). Esta atualização documental não corrige as funcionalidades nem repete uma homologação completa. Mobile físico e integrações reais exigem evidência específica.
-
 ## Minha contribuição e aprendizados
 
 O projeto deriva de uma base de curso. O histórico do repositório descreve como extensões a página de histórico e o chat contextual, com prática de formulários em etapas, persistência local e tratamento de estados assíncronos.
@@ -100,8 +96,6 @@ Crédito à professora [Michele Queiroz Ambrosio](https://www.linkedin.com/in/mi
 ## Próximos passos
 
 Primeiro corrigir os números; depois tornar a análise por IA previsível e documentar a integração.
-
-A implementação está organizada em [ROADMAP.md](ROADMAP.md), com prioridades, dependências e critérios de aceite. Os itens permanecem pendentes até implementação e validação.
 
 ## Autor e uso
 
