@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import './styles/palette.css';
+
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/600.css';
 @import '@fontsource/inter/700.css';
@@ -18,4 +20,8 @@
 
 .lucide {
   stroke-width: 1.5;
+}
+
+@theme inline {
+  --shadow-ds-inset-shadow-1: var(--ds-inset-shadow-1);
 }

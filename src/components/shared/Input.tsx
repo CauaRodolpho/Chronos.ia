@@ -9,7 +9,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 export function Input({ prefix, suffix, ...rest }: InputProps) {
   return (
-    <div className="bg-input flex items-center rounded-2xl p-4 shadow-[4px_4px_18px_0px_rgba(0,0,0,0.2)]">
+    <div className="bg-input shadow-ds-inset-shadow-1 flex items-center rounded-2xl p-4">
       {prefix && (
         <>
           <span className="text-muted-foreground text-sm font-medium">

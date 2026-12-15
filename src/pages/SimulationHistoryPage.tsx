@@ -30,7 +30,7 @@ export const SimulationHistoryPage = () => {
       />
 
       {simulations.length === 0 ? (
-        <div className="bg-card flex flex-col items-center gap-4 rounded-2xl p-10 text-center shadow-[4px_4px_18px_0px_rgba(0,0,0,0.2)]">
+        <div className="bg-card shadow-ds-inset-shadow-1 flex flex-col items-center gap-4 rounded-2xl p-10 text-center">
           <Goal size={28} className="text-muted-primary" />
           <p className="text-muted-foreground text-sm">
             Nenhuma simulação encontrada no histórico.
@@ -47,7 +47,7 @@ export const SimulationHistoryPage = () => {
             return (
               <li
                 key={item.id}
-                className="bg-card flex flex-col gap-4 rounded-2xl p-6 shadow-[4px_4px_18px_0px_rgba(0,0,0,0.2)] sm:flex-row sm:items-center sm:justify-between"
+                className="bg-card shadow-ds-inset-shadow-1 flex flex-col gap-4 rounded-2xl p-6 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex items-start gap-3">
                   <div className="bg-muted-primary/10 flex size-10 shrink-0 items-center justify-center rounded-full">

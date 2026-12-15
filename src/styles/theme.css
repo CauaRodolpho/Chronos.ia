@@ -1,33 +1,33 @@
 @layer base {
   :root,
   [data-theme='light'] {
-    --background: #f8fafc;
-    --foreground: #0f1729;
-    --primary: #925cf0;
-    --primary-foreground: #f8fafc;
-    --card: #fcfcfe;
-    --border: rgba(9, 9, 11, 0.08);
-    --muted-primary: rgba(146, 92, 240, 0.5);
-    --muted-foreground: #64749a;
-    --secondary-button: #f1f5f9;
-    --input: #fcfcfe;
-    --skeleton-base-color: #e1e1f1;
-    --skeleton-highlight-color: #c5c5df;
+    --background: var(--ds-tone-001);
+    --foreground: var(--ds-tone-002);
+    --primary: var(--ds-primary);
+    --primary-foreground: var(--ds-tone-001);
+    --card: var(--ds-tone-003);
+    --border: var(--ds-tone-004);
+    --muted-primary: var(--ds-tone-005);
+    --muted-foreground: var(--ds-tone-006);
+    --secondary-button: var(--ds-tone-007);
+    --input: var(--ds-tone-003);
+    --skeleton-base-color: var(--ds-tone-008);
+    --skeleton-highlight-color: var(--ds-tone-009);
   }
 
   [data-theme='dark'] {
-    --background: #0f0d16;
-    --foreground: #fcfcfe;
-    --primary: #925cf0;
-    --primary-foreground: #fcfcfc;
-    --card: #181622;
-    --border: rgba(248, 250, 252, 0.4);
-    --muted-primary: rgba(146, 92, 240, 0.2);
-    --muted-foreground: #ad9fc8;
-    --secondary-button: #27272a;
-    --input: #232131;
-    --skeleton-base-color: #3e3e42;
-    --skeleton-highlight-color: #434052;
+    --background: var(--ds-tone-010);
+    --foreground: var(--ds-tone-003);
+    --primary: var(--ds-primary);
+    --primary-foreground: var(--ds-tone-011);
+    --card: var(--ds-tone-012);
+    --border: var(--ds-tone-013);
+    --muted-primary: var(--ds-tone-014);
+    --muted-foreground: var(--ds-tone-015);
+    --secondary-button: var(--ds-tone-016);
+    --input: var(--ds-tone-017);
+    --skeleton-base-color: var(--ds-tone-018);
+    --skeleton-highlight-color: var(--ds-tone-019);
   }
 }
 
@@ -42,7 +42,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-secondary-button: var(--secondary-button);
   --color-input: var(--input);
-  --color-red-500: #ef4444;
+  --color-red-500: var(--ds-danger);
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --color-skeleton-base: var(--skeleton-base-color);
   --color-skeleton-highlight: var(--skeleton-highlight-color);
