@@ -2,7 +2,7 @@
 
 Educador financeiro experimental com formulário em etapas, diagnósticos com IA e histórico de simulações no navegador.
 
-**Estado:** projeto de estudo publicado; dados persistidos localmente, sem backend próprio descrito nesta base.
+**Estado:** projeto de estudo publicado; histórico local e integração de IA por função de servidor na Vercel.
 
 [**Aplicação na Vercel**](https://chronosai-one.vercel.app/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/)
 
@@ -95,7 +95,7 @@ Crédito à professora [Michele Queiroz Ambrosio](https://www.linkedin.com/in/mi
 
 ## Próximos passos
 
-Ampliar a validação do fluxo em dispositivos físicos e a proteção operacional do endpoint de IA.
+Os [próximos passos do projeto](docs/ROADMAP.md) priorizam confiabilidade da IA, proteção operacional e clareza da experiência. O documento distingue a base atual dos recursos planejados.
 
 ## Autor e uso
 
