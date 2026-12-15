@@ -7,6 +7,8 @@ import { getInsight, type InsightData } from '@/services/aiService'
 
 export const useInsight = (id: string) => {
   const isRequestPending = useRef(false)
+  const request = useRef<AbortController | null>(null)
+  useEffect(() => () => request.current?.abort(), [])
   const { getFormData, updateSimulation } = useSimulationStorage()
 
   const [insight, setInsight] = useState<InsightData | null>(() => {
@@ -26,6 +28,7 @@ export const useInsight = (id: string) => {
   // Como array de dependências do useEffect
   const fetchInsight = useCallback(
     async (simulationId: string) => {
+      if (isRequestPending.current) return
       const simulation = getFormData(simulationId)
 
       if (!simulation) {
@@ -36,10 +39,12 @@ export const useInsight = (id: string) => {
       isRequestPending.current = true
       setIsLoading(true)
       setError(null)
+      const controller = new AbortController()
+      request.current = controller
 
       try {
         const prompt = buildAIPrompt(simulation)
-        const data = await getInsight(prompt)
+        const data = await getInsight(prompt, controller.signal)
         setInsight(data)
 
         updateSimulation(simulationId, {
@@ -47,7 +52,10 @@ export const useInsight = (id: string) => {
           insight: data,
         } as SimulationRecord)
       } catch {
-        setError('Erro ao gerar o diagnóstico. Tente novamente.')
+        if (!controller.signal.aborted)
+          setError(
+            'A análise não pôde ser concluída. Os cálculos continuam disponíveis; tente novamente em instantes.',
+          )
       } finally {
         isRequestPending.current = false
         setIsLoading(false)

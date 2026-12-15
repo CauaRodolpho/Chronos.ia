@@ -1,6 +1,6 @@
 # Roadmap — Chronos.ai
 
-**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** planejado; documentação não equivale à implementação.
+**Base:** revisão exploratória de 14/12/2026 e leitura do código atual. **Estado:** parcialmente implementado; aceite integral ainda depende de homologação.
 
 [Aplicação na Vercel](https://chronosai-one.vercel.app/) · [README](README.md) · [Padrão de documentação](docs/README_GUIDE.md) · [Revisão de origem](https://github.com/CauaRodolpho/Portifolio-Caua-Rodolpho/blob/main/docs/REVIEW-2026-12-14.md)
 
@@ -78,3 +78,13 @@ Não há prazo fechado nem tarefas de aplicativo concluídas por esta atualizaç
 `npm run lint` e `npm run build`. Ainda não existe script `test`; adicioná-lo junto aos testes de regras financeiras.
 
 Os comandos foram conferidos nos manifests. Esta rodada documental não executou novamente builds e suítes de todas as aplicações.
+
+## Execução de 14/12/2026
+
+Cálculo necessário/disponível separado; centavos; restauração dos campos ao voltar; histórico inválido tolerado; chave retirada do cliente e proxy com validação/timeout; erro recuperável.
+
+11 testes, lint e build. Navegador: 50−20=30 disponíveis; meta120/12=10 necessários; histórico abre.
+
+Endpoint de IA precisa ser validado após deploy com a chave de servidor; cotas distribuídas e aparelho físico pendentes.
+
+Os itens sem aceite integral permanecem abertos. Evidências em `docs/IMPLEMENTATION-2026-12-14.md`.

@@ -68,7 +68,7 @@ export const SimulationHistoryPage = () => {
                       </span>
                       <span className="flex items-center gap-1">
                         <PiggyBank size={12} />
-                        R${' '}
+                        Disponível: R${' '}
                         {monthlySavings.toLocaleString('pt-BR', {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2,

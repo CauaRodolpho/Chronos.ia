@@ -12,7 +12,10 @@ import { AIInsightsCard } from '@/components/features/SimulationResults/AIInsigh
 import { Card } from '@/components/features/SimulationResults/Card'
 import { PageHero } from '@/components/shared/PageHero'
 import { useSimulationStorage } from '@/hooks/useSimulationStorage'
-import { calcMonthlySavings } from '@/utils/simulation'
+import {
+  calcMonthlySavings,
+  calcRequiredMonthlySavings,
+} from '@/utils/simulation'
 
 export function SimulationResultsPage() {
   const { id } = useParams<{ id: string }>()
@@ -25,6 +28,7 @@ export function SimulationResultsPage() {
   }
 
   const monthlySavings = calcMonthlySavings(data)
+  const monthlyRequired = calcRequiredMonthlySavings(data)
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
@@ -32,7 +36,7 @@ export function SimulationResultsPage() {
         title="Resultado da sua simulação"
         subtitle="Com base no seu perfil financeiro e objetivos."
       />
-      <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card
           icon={Goal}
           label="Custo da Meta"
@@ -48,9 +52,25 @@ export function SimulationResultsPage() {
         <Card
           variant="primary"
           icon={PiggyBank}
-          label="Economia mensal"
-          value={`R$ ${monthlySavings.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
+          label="Necessário para a meta"
+          value={
+            monthlyRequired === null
+              ? 'Confira a meta'
+              : monthlyRequired.toLocaleString('pt-BR', {
+                  style: 'currency',
+                  currency: 'BRL',
+                })
+          }
           subtitle={'Economia mensal necessária'}
+        />
+        <Card
+          icon={Wallet}
+          label="Disponível por mês"
+          value={monthlySavings.toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL',
+          })}
+          subtitle="Renda menos custos e parcelas"
         />
       </div>
       <div className="grid gap-6 lg:grid-cols-3">

@@ -56,7 +56,7 @@ export function ChatWidget({ simulationId }: ChatWidgetProps) {
 
       <div
         ref={scrollRef}
-        className="scrollbar-thin mb-3 flex max-h-80 flex-col gap-3 overflow-y-auto pr-1 [scrollbar-color:var(--border)_transparent]"
+        className="mb-3 flex max-h-80 scrollbar-thin [scrollbar-color:var(--border)_transparent] flex-col gap-3 overflow-y-auto pr-1"
       >
         {messages.length === 0 && (
           <div className="flex flex-col gap-2">

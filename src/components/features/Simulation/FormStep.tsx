@@ -18,7 +18,8 @@ export interface FormStepProps {
 }
 
 interface ActionsButtonsProps {
-  onBack: () => void
+  initialValue?: string
+  onBack: (value: string) => void
   onNext: (value: string) => void
   hideBackButton?: boolean
 }
@@ -32,8 +33,9 @@ export function FormStep({
   hideBackButton,
   onBack,
   onNext,
+  initialValue = '',
 }: FormStepProps & ActionsButtonsProps) {
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState(initialValue)
 
   const handleSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -68,11 +70,17 @@ export function FormStep({
             )
           }
         />
+        {inputProps.prefix === 'R$' && (
+          <p className="text-muted-foreground text-sm">
+            Os dois últimos dígitos representam os centavos. Exemplo: 500000 →
+            R$ 5.000,00.
+          </p>
+        )}
         <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
           {!hideBackButton && (
             <Button
               type="button"
-              onClick={onBack}
+              onClick={() => onBack(inputValue)}
               variant="ghost"
               icon={ArrowLeft}
               className="order-2 flex-1 justify-center rounded-xl py-3 sm:order-1"

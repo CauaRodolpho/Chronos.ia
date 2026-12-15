@@ -12,6 +12,7 @@ export const SimulationForm = () => {
   const navigate = useNavigate()
 
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
+  const [storageError, setStorageError] = useState('')
   const [formData, setFormData] = useState<SimulationFormData>(
     {} as SimulationFormData,
   )
@@ -22,27 +23,40 @@ export const SimulationForm = () => {
     const updatedFormData = { ...formData, [currentStep.id]: value }
     setFormData(updatedFormData)
 
-    console.log({ updatedFormData })
+    setStorageError('')
 
     if (currentStepIndex + 1 > totalSteps - 1) {
-      const id = saveFormData(updatedFormData)
-      void navigate(`/resultado/${id}`)
+      try {
+        const id = saveFormData(updatedFormData)
+        void navigate(`/resultado/${id}`)
+      } catch {
+        setStorageError(
+          'Não foi possível salvar no navegador. Libere espaço ou permita o armazenamento e tente novamente; os dados deste formulário continuam aqui.',
+        )
+      }
       return
     }
 
     setCurrentStepIndex((prev) => prev + 1)
   }
 
-  const handlePreviousStep = () => {
+  const handlePreviousStep = (value: string) => {
     if (currentStepIndex === 0) {
       return
     }
+
+    setFormData((previous) => ({ ...previous, [currentStep.id]: value }))
 
     setCurrentStepIndex((prev) => prev - 1)
   }
 
   return (
     <>
+      {storageError && (
+        <p role="alert" className="mb-4 text-sm text-red-400">
+          {storageError}
+        </p>
+      )}
       <StepProgress
         currentStep={currentStepIndex + 1}
         totalSteps={totalSteps}
@@ -50,6 +64,9 @@ export const SimulationForm = () => {
       <FormStep
         key={currentStep.id}
         {...currentStep}
+        initialValue={
+          formData[currentStep.id as keyof SimulationFormData] ?? ''
+        }
         onBack={handlePreviousStep}
         onNext={handleNextStep}
         hideBackButton={currentStepIndex === 0}

@@ -89,7 +89,7 @@ export const simulationFormSteps = [
 ] satisfies FormStepProps[]
 
 export type SimulationFormData = Record<
-  (typeof simulationFormSteps)[number]['id'],
+  'income' | 'expenses' | 'debts' | 'goalName' | 'goalAmount' | 'goalDeadline',
   string
 >
 

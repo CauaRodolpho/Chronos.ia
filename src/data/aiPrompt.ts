@@ -1,5 +1,7 @@
-import { parseCurrency } from '@/utils/currency'
-import { calcMonthlySavings } from '@/utils/simulation'
+import {
+  calcMonthlySavings,
+  calcRequiredMonthlySavings,
+} from '@/utils/simulation'
 
 import type { SimulationRecord } from './simulation'
 
@@ -30,8 +32,11 @@ export function buildAIPrompt(simulation: SimulationRecord) {
     simulation
 
   const monthlySavings = calcMonthlySavings(simulation)
-  const monthlySavingsNeeded =
-    parseCurrency(goalAmount) / parseInt(goalDeadline)
+  const monthlySavingsNeeded = calcRequiredMonthlySavings(simulation)
+  if (monthlySavingsNeeded === null)
+    throw new Error(
+      'Confira o valor e o prazo da meta antes de gerar a análise.',
+    )
 
   return `Você é um educador financeiro especializado em finanças pessoais. 
     Analise os dados abaixo e gere um diagnóstico financeiro personalizado com linguagem clara, didática e encorajadora, 

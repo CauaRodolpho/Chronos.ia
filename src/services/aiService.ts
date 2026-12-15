@@ -1,3 +1,5 @@
+import { isInsight } from '../utils/insight'
+
 interface GeminiResponse {
   candidates: {
     content: {
@@ -33,17 +35,16 @@ export interface ChatMessage {
   text: string
 }
 
-const API_KEY = String(import.meta.env.VITE_GEMINI_API_KEY)
-const MODEL_NAME = 'gemini-flash-latest'
-const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`
-
 const callGeminiAPI = async (
   contents: { role: 'user' | 'model'; parts: { text: string }[] }[],
   systemInstruction?: string,
+  signal?: AbortSignal,
 ) => {
-  const response = await fetch(GEMINI_API_URL, {
+  const timeout = AbortSignal.timeout(40000)
+  const response = await fetch('/api/ai', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     body: JSON.stringify({
       contents,
       ...(systemInstruction && {
@@ -59,12 +60,20 @@ const callGeminiAPI = async (
   return (await response.json()) as GeminiResponse
 }
 
-export const getInsight = async (prompt: string) => {
-  const response = await callGeminiAPI([
-    { role: 'user', parts: [{ text: prompt }] },
-  ])
-  const json = response.candidates[0].content.parts[0].text
-  return JSON.parse(json) as InsightData
+export const getInsight = async (prompt: string, signal?: AbortSignal) => {
+  const response = await callGeminiAPI(
+    [{ role: 'user', parts: [{ text: prompt }] }],
+    undefined,
+    signal,
+  )
+  const json = response.candidates?.[0]?.content?.parts?.[0]?.text
+  if (!json) throw new Error('A análise retornou vazia. Tente novamente.')
+  const result: unknown = JSON.parse(
+    json.replace(/^```(?:json)?\s*|\s*```$/g, '').trim(),
+  )
+  if (!isInsight(result))
+    throw new Error('A análise não veio no formato esperado. Tente novamente.')
+  return result as InsightData
 }
 
 export const sendChatMessage = async (

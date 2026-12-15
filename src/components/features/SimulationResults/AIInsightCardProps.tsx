@@ -25,7 +25,11 @@ export function AIInsightsCard({ simulationId }: AIInsightCardProps) {
       </div>
 
       {isLoading && (
-        <div className="flex">
+        <div role="status" aria-live="polite" className="flex flex-col gap-3">
+          <p className="text-muted-foreground text-sm">
+            Preparando sua análise. Os cálculos acima já estão disponíveis; se o
+            serviço demorar, você poderá tentar novamente.
+          </p>
           <Skeleton
             count={10.5}
             baseColor="var(--color-skeleton-base)"

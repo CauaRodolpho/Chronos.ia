@@ -41,7 +41,7 @@ Use dados fictícios durante a avaliação. Conteúdo gerado por IA pode conter 
 
 ### Arquitetura
 
-A interface coleta dados, solicita uma análise ao provedor e apresenta os resultados. O histórico permanece no navegador. A documentação anterior descreve uma base sem backend; mover a integração de IA para o servidor é uma prioridade antes de uso com credenciais e dados reais.
+A interface calcula o disponível mensal e o necessário para a meta antes de solicitar uma análise. A função Vercel `api/ai.mjs` chama o provedor no servidor; o histórico permanece no navegador. O cliente valida a estrutura da análise e permite tentar novamente em caso de falha.
 
 O código TypeScript não garante que uma resposta externa contenha JSON válido ou informações corretas. Tratamento de falhas e validação da resposta são aspectos distintos.
 
@@ -60,9 +60,9 @@ Abra o endereço informado pelo Vite, normalmente [localhost:5173](http://localh
 
 ### Configuração da IA
 
-Não foi localizado um `.env.example` na raiz consultada. Os scripts do projeto iniciam a interface, mas não garantem uma chamada de IA funcional sem a configuração do provedor. Não invente uma variável para contornar isso: confira o ponto de integração antes de configurar o ambiente.
+Copie `.env.example` para um arquivo local ignorado e configure `GEMINI_API_KEY` no servidor. `GEMINI_MODEL` é opcional. Para executar frontend e função juntos, use `vercel dev`; `npm run dev` executa somente a interface. Na Vercel, configure a chave no ambiente da função e publique novamente. A compatibilidade com a antiga variável `VITE_GEMINI_API_KEY` existe apenas na função durante a migração; prefira a variável privada e rotacione qualquer chave que já tenha sido publicada em um bundle.
 
-Não coloque chaves privadas em código versionado ou em variáveis públicas do frontend. Um backend/proxy é necessário para manter uma credencial privada fora do navegador.
+A API aceita apenas POST com origem permitida, limita tamanho, tempo e tentativas por IP na instância. O limite em memória não é uma proteção distribuída contra abuso: antes de ampliar uso público, configure cotas e proteção na plataforma. Renda, despesas e meta são enviados ao provedor quando a análise é solicitada; evite dados financeiros pessoais na demonstração.
 
 | Comando           | Finalidade                      |
 | ----------------- | ------------------------------- |
@@ -77,9 +77,9 @@ Não coloque chaves privadas em código versionado ou em variáveis públicas do
 
 ## Validação e limites
 
-**Problema conhecido:** o card “Economia mensal necessária” usa a sobra de renda menos despesas/dívidas. Meta de R$ 120 em 12 meses exige R$ 10/mês; o exemplo com sobra de R$ 30 mostra R$ 30 nesse card. A correção C01 ainda está pendente.
+Os resultados distinguem o valor necessário para a meta do saldo mensal disponível. Cálculos, arredondamento, histórico inválido e contrato do proxy têm testes automatizados (`npm test`), sem depender do provedor ao vivo.
 
-Os scripts foram conferidos no manifest; não foi executada uma nova rodada de testes do aplicativo nesta revisão documental. Não há script de testes automatizados na raiz consultada.
+`npm test`, `npm run lint` e `npm run build` são as verificações locais. Testes do proxy usam respostas simuladas; não comprovam disponibilidade ou qualidade das recomendações do provedor.
 
 - O histórico depende do armazenamento do navegador e pode ser perdido.
 - Não existe sincronização de histórico entre dispositivos.
@@ -95,7 +95,7 @@ Crédito à professora [Michele Queiroz Ambrosio](https://www.linkedin.com/in/mi
 
 ## Próximos passos
 
-Primeiro corrigir os números; depois tornar a análise por IA previsível e documentar a integração.
+Ampliar a validação do fluxo em dispositivos físicos e a proteção operacional do endpoint de IA.
 
 ## Autor e uso
 

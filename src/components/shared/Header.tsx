@@ -11,7 +11,7 @@ export function Header() {
   const { theme, toggleTheme } = useTheme()
 
   return (
-    <header className="border-b border-(--border) px-6 py-3">
+    <header className="border-b border-(--border) px-3 py-3 sm:px-6">
       <nav className="flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-2">
@@ -29,6 +29,8 @@ export function Header() {
         {/* Actions Buttons */}
         <div className="flex items-center gap-1">
           <Button
+            aria-label="Nova Simulação"
+            className="h-11 w-11 px-0 sm:h-auto sm:w-auto sm:px-4"
             variant="secondary"
             icon={TrendingUp}
             onClick={() => void navigate('/')}
@@ -36,6 +38,8 @@ export function Header() {
             <span className="hidden sm:inline">Nova Simulação</span>
           </Button>
           <Button
+            aria-label="Histórico"
+            className="h-11 w-11 px-0 sm:h-auto sm:w-auto sm:px-4"
             variant="ghost"
             icon={Clock}
             onClick={() => void navigate('/historico')}
@@ -45,6 +49,7 @@ export function Header() {
           <Divider orientation="vertical" />
           <Button
             aria-label={`Mudar para tema ${theme === 'light' ? 'escuro' : 'claro'}`}
+            className="h-11 w-11 px-0 sm:h-auto sm:w-auto sm:px-4"
             variant="ghost"
             icon={theme === 'light' ? Moon : Sun}
             onClick={toggleTheme}
