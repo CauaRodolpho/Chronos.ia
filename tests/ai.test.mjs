@@ -96,3 +96,45 @@ test('server forwards an approved payload and keeps API credentials out of the r
     else process.env.GEMINI_API_KEY = old
   }
 })
+
+test('JSON analyses use JSON output while chat remains plain text', async () => {
+  const original = globalThis.fetch, old = process.env.GEMINI_API_KEY
+  process.env.GEMINI_API_KEY = 'synthetic-test-only'
+  const formats = []
+  globalThis.fetch = async (_url, options) => {
+    formats.push(JSON.parse(options.body).generationConfig.responseMimeType)
+    return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: '{}' }] } }] }) }
+  }
+  try {
+    await handler(request({ ...valid, format: 'json' }, 'json-format'), response())
+    await handler(request(valid, 'chat-format'), response())
+    assert.deepEqual(formats, ['application/json', undefined])
+  } finally {
+    globalThis.fetch = original
+    if (old === undefined) delete process.env.GEMINI_API_KEY
+    else process.env.GEMINI_API_KEY = old
+  }
+})
+
+test('distinguishes network failure, timeout and provider quota', async () => {
+  const original = globalThis.fetch, old = process.env.GEMINI_API_KEY
+  process.env.GEMINI_API_KEY = 'synthetic-test-only'
+  try {
+    for (const [name, expected] of [['TypeError', 502], ['TimeoutError', 504]]) {
+      globalThis.fetch = async () => { throw Object.assign(new Error('private details'), { name }) }
+      const res = response()
+      await handler(request(valid, name), res)
+      assert.equal(res.code, expected)
+      assert.ok(!JSON.stringify(res.payload).includes('private details'))
+    }
+    globalThis.fetch = async () => ({ ok: false, status: 429 })
+    const res = response()
+    await handler(request(valid, 'quota'), res)
+    assert.equal(res.code, 429)
+    assert.match(res.payload.error, /limite/)
+  } finally {
+    globalThis.fetch = original
+    if (old === undefined) delete process.env.GEMINI_API_KEY
+    else process.env.GEMINI_API_KEY = old
+  }
+})

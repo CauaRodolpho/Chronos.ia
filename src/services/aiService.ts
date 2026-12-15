@@ -39,14 +39,16 @@ const callGeminiAPI = async (
   contents: { role: 'user' | 'model'; parts: { text: string }[] }[],
   systemInstruction?: string,
   signal?: AbortSignal,
+  format?: 'json',
 ) => {
-  const timeout = AbortSignal.timeout(40000)
+  const timeout = AbortSignal.timeout(55000)
   const response = await fetch('/api/ai', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
     body: JSON.stringify({
       contents,
+      ...(format && { format }),
       ...(systemInstruction && {
         systemInstruction: { parts: [{ text: systemInstruction }] },
       }),
@@ -54,7 +56,8 @@ const callGeminiAPI = async (
   })
 
   if (!response.ok) {
-    throw new Error(`Erro na requisição: ${response.status}`)
+    const body = await response.json().catch(() => null)
+    throw new Error(body?.error ?? 'O serviço de análise está indisponível.')
   }
 
   return (await response.json()) as GeminiResponse
@@ -65,8 +68,12 @@ export const getInsight = async (prompt: string, signal?: AbortSignal) => {
     [{ role: 'user', parts: [{ text: prompt }] }],
     undefined,
     signal,
+    'json',
   )
-  const json = response.candidates?.[0]?.content?.parts?.[0]?.text
+  const json = response.candidates?.[0]?.content?.parts
+    ?.filter((part) => typeof part.text === 'string')
+    .map((part) => part.text)
+    .join('')
   if (!json) throw new Error('A análise retornou vazia. Tente novamente.')
   const result: unknown = JSON.parse(
     json.replace(/^```(?:json)?\s*|\s*```$/g, '').trim(),

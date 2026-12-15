@@ -1,4 +1,5 @@
 const buckets = new Map()
+export const config = { maxDuration: 60 }
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store')
   if (req.method !== 'POST') {
@@ -69,26 +70,33 @@ export default async function handler(req, res) {
       error: 'Análise indisponível. Seus cálculos continuam disponíveis.',
     })
   try {
-    const model = process.env.GEMINI_MODEL || 'gemini-flash-latest'
+    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite'
     if (!/^[a-zA-Z0-9.-]+$/.test(model)) throw new Error('Invalid model')
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-        signal: AbortSignal.timeout(35000),
+        signal: AbortSignal.timeout(45000),
         body: JSON.stringify({
           contents,
           ...(instruction && { systemInstruction: { parts: instruction } }),
-          generationConfig: { maxOutputTokens: 4096 },
+          generationConfig: {
+            maxOutputTokens: 8192,
+            ...(body.format === 'json' && { responseMimeType: 'application/json' }),
+          },
         }),
       },
     )
-    if (!response.ok)
+    if (!response.ok) {
+      console.error('ai-provider-failure', { status: response.status, model })
       return res.status(response.status === 429 ? 429 : 502).json({
         error:
-          'O serviço de análise não respondeu. Tente novamente em instantes.',
+          response.status === 429
+            ? 'O limite de uso da análise foi atingido. Aguarde antes de tentar novamente.'
+            : 'O serviço de análise está indisponível. Seus cálculos continuam disponíveis.',
       })
+    }
     const data = await response.json()
     if (
       !data.candidates?.[0]?.content?.parts?.some(
@@ -97,9 +105,13 @@ export default async function handler(req, res) {
     )
       return res.status(502).json({ error: 'A análise retornou vazia.' })
     return res.status(200).json({ candidates: data.candidates })
-  } catch {
-    return res.status(504).json({
-      error: 'A análise demorou mais que o esperado. Tente novamente.',
+  } catch (error) {
+    const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError'
+    console.error('ai-request-failure', { kind: timedOut ? 'timeout' : 'connection' })
+    return res.status(timedOut ? 504 : 502).json({
+      error: timedOut
+        ? 'A análise demorou mais que o esperado. Tente novamente.'
+        : 'Não foi possível conectar ao serviço de análise. Seus cálculos continuam disponíveis.',
     })
   }
 }

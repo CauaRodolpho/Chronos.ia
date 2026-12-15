@@ -51,10 +51,12 @@ export const useInsight = (id: string) => {
           ...simulation,
           insight: data,
         } as SimulationRecord)
-      } catch {
+      } catch (error) {
         if (!controller.signal.aborted)
           setError(
-            'A análise não pôde ser concluída. Os cálculos continuam disponíveis; tente novamente em instantes.',
+            error instanceof Error
+              ? error.message
+              : 'A análise não pôde ser concluída. Os cálculos continuam disponíveis.',
           )
       } finally {
         isRequestPending.current = false

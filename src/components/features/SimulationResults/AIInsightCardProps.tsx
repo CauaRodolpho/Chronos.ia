@@ -16,7 +16,7 @@ export function AIInsightsCard({ simulationId }: AIInsightCardProps) {
   const { insight, isLoading, error, fetchInsight } = useInsight(simulationId)
 
   return (
-    <div className="bg-card shadow-ds-inset-shadow-1 order-2 rounded-2xl p-6 lg:order-1 lg:col-span-2">
+    <div className="bg-card shadow-ds-inset-shadow-1 order-2 min-w-0 rounded-2xl p-6 lg:order-1 lg:col-span-2">
       <div className="mb-3 flex items-center gap-1.5">
         <span>✨</span>
         <span className="text-primary text-xs font-semibold tracking-widest uppercase">
