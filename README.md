@@ -12,13 +12,13 @@ Educador financeiro experimental com formulário em etapas, diagnósticos com IA
 
 A aplicação parte de um formulário sobre renda, gastos e metas para explorar a integração de interfaces React com respostas de IA. O objetivo de estudo é organizar entradas, estados assíncronos e resultados estruturados em uma experiência contínua.
 
-O nome do repositório foi preservado. Esta base é de educação financeira; não é o organizador de produtividade descrito em versões anteriores de apresentações externas.
-
 ## Demonstração
 
-Abra o [site publicado](https://chronosai-one.vercel.app/), percorra o formulário com valores fictícios e explore o resultado, o chat e o histórico. A geração depende da configuração e disponibilidade do provedor de IA.
+1. Preencha a renda, as despesas e uma meta com valores fictícios.
+2. Compare a economia mensal necessária com o saldo disponível.
+3. Se o serviço de IA estiver disponível, faça uma pergunta sobre a simulação e reabra o resultado pelo histórico.
 
-Use dados fictícios durante a avaliação. Conteúdo gerado por IA pode conter erros e não deve ser apresentado como orientação financeira profissional.
+O diagnóstico gerado pode conter erros. Use o projeto para estudo, sem inserir dados financeiros reais.
 
 ## Funcionalidades
 
@@ -71,7 +71,7 @@ A API aceita apenas POST com origem permitida, limita tamanho, tempo e tentativa
 | `npm run lint`    | Análise estática.               |
 | `npm run preview` | Preview da saída de produção.   |
 
-## Organização do código
+### Organização do código
 
 `src/` reúne a aplicação React e seus assets. Os comandos e dependências estão em `package.json`. A capa deste README mostra a interface publicada, hospedada junto aos assets do portfólio.
 
@@ -91,16 +91,16 @@ Os resultados distinguem o valor necessário para a meta do saldo mensal dispon�
 
 O projeto deriva de uma base de curso. O histórico do repositório descreve como extensões a página de histórico e o chat contextual, com prática de formulários em etapas, persistência local e tratamento de estados assíncronos.
 
-Crédito à professora [Michele Queiroz Ambrosio](https://www.linkedin.com/in/michelequeirozambrosio/) pela base didática e condução dos desafios. Essa referência foi preservada na padronização.
+Crédito à professora [Michele Queiroz Ambrosio](https://www.linkedin.com/in/michelequeirozambrosio/) pela base didática e condução dos desafios.
 
 ## Próximos passos
 
-Os [próximos passos do projeto](docs/ROADMAP.md) priorizam confiabilidade da IA, proteção operacional e clareza da experiência. O documento distingue a base atual dos recursos planejados.
+O [plano de evolução](docs/ROADMAP.md) prioriza a experiência durante falhas do serviço de IA, a proteção das requisições e a clareza do diagnóstico.
 
-## Autor e uso
+## Autor e contato
 
 **Cauã Rodolpho** · Desenvolvedor Front-End
 
-[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [Portfólio](https://portifolio-caua-rodolpho-hazel.vercel.app/) · [E-mail](mailto:cauarodolpho@gmail.com)
+[GitHub](https://github.com/CauaRodolpho) · [LinkedIn](https://www.linkedin.com/in/cau%C3%A3-rodolpho/) · [E-mail](mailto:cauarodolpho@gmail.com)
 
 Consulte os arquivos de licença e os créditos deste repositório antes de reutilizar código, imagens ou dados. A publicação de uma demonstração não concede direitos sobre materiais de terceiros.
